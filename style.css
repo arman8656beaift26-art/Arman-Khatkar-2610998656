@@ -37,3 +37,38 @@
     height: 80px;
 }}
 @media(max-width:480px){.brand img{width:40px;height:40px}.brand strong{font-size:12px}.brand span{font-size:10px}.welcome-strip{padding:19px}.university-mark{display:none}.page-heading{align-items:flex-start;flex-direction:column}.panel{padding:17px}.tab{padding:11px 13px}footer{display:block;line-height:1.8}}
+/* Student Details Cards Fix */
+.student-details {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 12px !important;
+    margin: 18px 0 34px !important;
+}
+
+.student-details div {
+    background: #fff !important;
+    border: 1px solid #e6eaf0 !important;
+    border-radius: 11px !important;
+    padding: 18px 20px !important;
+}
+
+.student-details small {
+    display: block !important;
+    font-size: 10px !important;
+    letter-spacing: 1px !important;
+    color: #718096 !important;
+    font-weight: 700 !important;
+    margin-bottom: 8px !important;
+}
+
+.student-details strong {
+    display: block !important;
+    font-size: 14px !important;
+    color: #202a3a !important;
+}
+
+@media(max-width:850px) {
+    .student-details {
+        grid-template-columns: 1fr !important;
+    }
+}
