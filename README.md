@@ -1,7 +1,7 @@
-# Sayna Arora – Introduction to Web Technologies Practical File
+# Arman Khatkar – Introduction to Web Technologies Practical File
 
-**Student:** Sayna Arora  
-**Roll Number:** 2610998657  
+**Student:** Arman Khatkar  
+**Roll Number:** 2610998656  
 **University:** Chitkara University
 
 ## Project structure
