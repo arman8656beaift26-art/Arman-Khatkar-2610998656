@@ -360,7 +360,7 @@ function renderPanel() {
   document.querySelectorAll(".nav-item").forEach((b,i)=>b.classList.toggle("active",i===currentPractical));
   document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===currentTab));
   if(currentTab==="aim"){
-    panel.innerHTML = `<h3>Aim</h3><p>${item.aim}</p><div class="output-box"><h4>Practical Details</h4><p><b>Subject:</b> Introduction to Web Technologies<br><b>Student:</b> Sayna Arora<br><b>Roll Number:</b> 2610998657</p>${item.pdf?'<p><a href="practical1.pdf" target="_blank" rel="noopener">Open Practical 1 Theory PDF ↗</a></p>':''}</div>`;
+    panel.innerHTML = `<h3>Aim</h3><p>${item.aim}</p><div class="output-box"><h4>Practical Details</h4><p><b>Subject:</b> Introduction to Web Technologies<br><b>Student:</b> Arman Khatkar <br><b>Roll Number:</b> 2610998656</p>${item.pdf?'<p><a href="practical1.pdf" target="_blank" rel="noopener">Open Practical 1 Theory PDF ↗</a></p>':''}</div>`;
   } else if(currentTab==="theory"){
     panel.innerHTML = item.theory;
   } else if(currentTab==="code"){
