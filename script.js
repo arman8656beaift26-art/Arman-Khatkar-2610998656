@@ -369,9 +369,55 @@ function renderPanel() {
       try { await navigator.clipboard.writeText(item.code); document.getElementById("copyCode").textContent="Copied!"; }
       catch { document.getElementById("copyCode").textContent="Select and copy"; }
     });
-  } else {
-    panel.innerHTML = `<h3>Expected Output / Observation</h3><div class="output-box"><h4>Result</h4><p>${item.output}</p></div><h4>Conclusion</h4><p>Thus, the objectives of Practical ${currentPractical+1} have been studied and demonstrated using the relevant web technologies.</p>`;
-  }
+  }  else {
+    if (currentPractical === 0) {
+      panel.innerHTML = `
+        <h3>Output / Observation</h3>
+        <div class="output-box">
+          <h4>Result</h4>
+          <p>${item.output}</p>
+          <p>Open Developer Tools (F12), select Network, and reload a page to observe HTTP requests and responses.</p>
+        </div>
+        <h4>Conclusion</h4>
+        <p>Thus, the objectives of Practical 1 have been studied using browser Developer Tools.</p>
+      `;
+    } else {
+      panel.innerHTML = `
+        <h3>Live Output / Preview</h3>
+        <p>Below is the working webpage created using the source code for Practical ${currentPractical+1}.</p>
+        <div class="output-box" style="padding:0;overflow:hidden">
+          <iframe id="livePreview"
+            title="Practical ${currentPractical+1} live output"
+            style="display:block;width:100%;height:560px;border:0;background:white">
+          </iframe>
+        </div>
+        <h4>Expected Output / Observation</h4>
+        <p>${item.output}</p>
+        <h4>Conclusion</h4>
+        <p>Thus, the objectives of Practical ${currentPractical+1} have been demonstrated using the relevant web technologies.</p>
+      `;
+
+      let previewCode = item.code;
+
+      if (currentPractical === 3) {
+        const cssMarker = '/* Save the following in a separate file named style.css */';
+        const cssStart = previewCode.indexOf(cssMarker);
+
+        if (cssStart !== -1) {
+          const htmlPart = previewCode.slice(0, cssStart).trim();
+          const cssPart = previewCode.slice(cssStart + cssMarker.length).trim();
+
+          previewCode = htmlPart.replace(
+            '</head>',
+            `<style>${cssPart}</style>\n</head>`
+          );
+        }
+      }
+
+      const preview = document.getElementById('livePreview');
+      preview.srcdoc = previewCode;
+    }
+}
 }
 document.querySelectorAll(".nav-item").forEach(button=>{
   button.addEventListener("click",()=>{
